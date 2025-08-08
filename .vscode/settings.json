@@ -1,0 +1,5 @@
+{
+  "python.testing.pytestArgs": ["4-dependency_injection"],
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestEnabled": true
+}
