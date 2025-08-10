@@ -14,6 +14,6 @@ class ProductRepository(IProductRepository):
         product = db.get_product_by_id(id)
         return product
 
-    def create(self, product: Product) -> Product:
+    def add(self, product: Product) -> Product:
         new_product = db.add_product(product)
         return new_product

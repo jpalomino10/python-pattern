@@ -52,11 +52,12 @@ class Database:
 
     def add_product(self, product_data: Product) -> Product:
         self.next_product_id += 1
+        print("product_data", product_data)
         new_product = Product(
             id=self.next_product_id,
-            stock=product_data["stock"],
-            name=product_data["name"],
-            price=product_data["price"],
+            stock=product_data.stock,
+            name=product_data.name,
+            price=product_data.price,
         )
 
         self.products_db.append(new_product)

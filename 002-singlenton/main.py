@@ -1,12 +1,13 @@
 # main.py
 
 from fastapi import FastAPI, HTTPException
-from typing import List, Dict
+from typing import List
 from models.product import Product
 from repositories.product import ProductRepository
 from repositories.sqlite.product import SqlLiteProductRepository
 from dotenv import load_dotenv
 import os
+from notification.factory import FactoryNotification
 
 load_dotenv()
 
@@ -39,8 +40,12 @@ async def get_product(product_id: int):
         return product
     raise HTTPException(status_code=404, detail="Product not found")
 
+
 # Endpoint para crear un nuevo producto
 @app.post("/products", response_model=Product)
-async defcreate_product(product: Dict):
+async def create_product(product: Product):
+    print("product", product)
     new_product = product_repo.add(product)
+    notificacion = FactoryNotification.create("email")
+    notificacion.send("Producto creado correctamente")
     return new_product
