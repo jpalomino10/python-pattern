@@ -9,4 +9,4 @@ from commons.notification_type import register_type
 @register_type("email")
 class NotificationEmail(INotification):
     def send(self, msg):
-        print(f"Enviando Email: {msg}")
+        print(f"[NotificationEmail] Enviando Email: {msg}")

@@ -1,5 +1,17 @@
 {
   "python.testing.pytestArgs": ["4-dependency_injection"],
   "python.testing.unittestEnabled": false,
-  "python.testing.pytestEnabled": true
+  "python.testing.pytestEnabled": true,
+  "workbench.tree.indent": 20,
+  "material-icon-theme.hidesExplorerArrows": true,
+  "explorer.compactFolders": false,
+  "workbench.colorCustomizations": {
+    "tab.activeBackground": "#4a0157",
+  },
+  "indentRainbow.lightIndicatorStyleLineWidth": 1,
+  "window.zoomLevel": 1,
+  "editor.fontSize": 16.5,
+  "indentRainbow.indicatorStyle": "light",
+  "editor.guides.indentation":true,
+  "indentRainbow.indicatorStyleLineWidth": 1
 }

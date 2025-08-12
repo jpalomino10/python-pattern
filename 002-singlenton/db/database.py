@@ -1,12 +1,15 @@
 # database.py
 from typing import List, Dict
-from models.product import Product
+from store.models.product import Product
+from store.models.order import Order
 
 
 class Database:
     _instance = None  # Variable para guardar la única instancia
     products_db: List[Dict] = []
     next_product_id: int = 1
+    orders_db: List[Dict] = []
+    next_order_id: int = 0
 
     def __new__(cls):
         # Este método se llama antes de __init__
@@ -38,7 +41,7 @@ class Database:
                 },
             ]
             cls.next_product_id = len(cls.products_db) + 1
-            print("Database initialized", cls.next_product_id)
+
         return cls._instance
 
     def get_all_products(self) -> List[Product]:
@@ -52,7 +55,6 @@ class Database:
 
     def add_product(self, product_data: Product) -> Product:
         self.next_product_id += 1
-        print("product_data", product_data)
         new_product = Product(
             id=self.next_product_id,
             stock=product_data.stock,
@@ -62,3 +64,21 @@ class Database:
 
         self.products_db.append(new_product)
         return new_product
+
+    def update_product(self, product_data: Product) -> Product:
+        for product in self.products_db:
+            if product["id"] == product_data.id:
+                product["stock"] = product_data.stock
+                return product
+        return None
+
+    def add_order(self, order_data: Order) -> Order:
+        self.next_order_id += 1
+        new_order = Order(
+            id=self.next_order_id,
+            product_id=order_data.product_id,
+            quantity=order_data.quantity,
+        )
+        self.orders_db.append(new_order)
+
+        return new_order

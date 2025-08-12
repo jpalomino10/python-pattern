@@ -7,4 +7,4 @@ from .notification_base import INotification
 
 class NotificationSMS(INotification):
     def send(self, msg):
-        print(f"Enviando SMS: {msg}")
+        print(f"[NotificationSMS] Enviando SMS: {msg}")
